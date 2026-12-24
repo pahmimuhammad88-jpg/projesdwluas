@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loqod ID Streetwear</title>
+<meta name="claude:search" content="Contoh toko online fashion streetwear Loqod ID dalam bahasa Indonesia. Pengunjung bisa memfilter produk, memilih ukuran, memadukan outfit, dan mengisi keranjang. Tampilan cerah dengan warna biru kobalt dan jingga.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ticker" aria-label="Info promo"><div><span>Gratis ongkir se-Indonesia di atas Rp500.000</span><span>Tukar ukuran 14 hari</span><span>Drop 01/27 segera rilis</span><span>Gratis ongkir se-Indonesia di atas Rp500.000</span><span>Tukar ukuran 14 hari</span><span>Drop 01/27 segera rilis</span></div></div>
+
+<header>
+  <button class="icon menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+  <a class="logo" href="#beranda">LOQOD<i>ID</i></a>
+  <nav id="nav">
+    <a href="#produk" data-gender="Pria">Pria</a>
+    <a href="#produk" data-gender="Wanita">Wanita</a>
+    <a href="#produk" data-gender="Semua">Koleksi</a>
+    <a href="#mix">Padu Padan</a>
+    <a href="#drop">Drop</a>
+  </nav>
+  <div class="tools">
+    <input type="search" id="search" placeholder="Cari produk" aria-label="Cari produk">
+    <button class="icon" id="wishBtn" aria-label="Tampilkan favorit" aria-pressed="false">♡<b id="wishCount">0</b></button>
+    <button class="icon cart-btn" id="cartBtn">Tas<b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="beranda">
+  <div class="slides" id="slides"></div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<section class="cats" id="cats" aria-label="Belanja per kategori"></section>
+
+<section class="wrap" id="produk">
+  <div class="head">
+    <h2>Paling dicari</h2>
+    <p>Produk, harga, dan stok di halaman ini adalah contoh.</p>
+  </div>
+  <div class="bar">
+    <div class="chips" id="chips"></div>
+    <label>Urutkan
+      <select id="sort"><option value="pop">Terpopuler</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select>
+    </label>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="mix" id="mix">
+  <div class="stage"><div id="figure"></div></div>
+  <div class="panel">
+    <h2>Padu padan sendiri</h2>
+    <p>Pilih atasan, bawahan, dan sepatu. Lihat hasilnya sebelum beli.</p>
+    <div id="pickers"></div>
+    <div class="total"><span>Total outfit</span><strong id="mixTotal"></strong></div>
+    <div class="actions"><button class="btn" id="mixAdd">Masukkan semua ke tas</button><button class="btn ghost" id="mixRandom">Acak outfit</button></div>
+  </div>
+</section>
+
+<section class="drop" id="drop">
+  <div>
+    <h2>Drop 01/27<br>“Kota Hujan”</h2>
+    <p>Jaket dan celana tahan gerimis untuk naik motor, naik KRL, dan nongkrong sesudahnya.</p>
+    <div class="count" id="count" aria-label="Hitung mundur"></div>
+    <form id="news"><input type="email" id="email" required placeholder="Email kamu" aria-label="Email"><button class="btn">Ingatkan saya</button></form>
+    <p class="note" id="newsMsg" role="status"></p>
+  </div>
+  <div class="drop-art" id="dropArt"></div>
+</section>
+</main>
+
+<footer>
+  <div class="big">LOQOD ID</div>
+  <div class="cols">
+    <div><h3>Belanja</h3><a href="#produk">Semua produk</a><a href="#mix">Padu padan</a><a href="#drop">Drop terbaru</a></div>
+    <div><h3>Bantuan</h3><details><summary>Pengiriman</summary>Contoh: dikirim 1–4 hari kerja.</details><details><summary>Tukar ukuran</summary>Contoh: maksimal 14 hari, label masih terpasang.</details></div>
+    <div><h3>Panduan ukuran</h3><p>S: dada 100 cm<br>M: dada 106 cm<br>L: dada 112 cm<br>XL: dada 118 cm</p></div>
+  </div>
+  <p class="copy">© 2026 Loqod ID</p>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Tas belanja" inert>
+  <div class="dhead"><h3>Tas belanja</h3><button class="icon" data-close aria-label="Tutup">✕</button></div>
+  <div class="ship"><span id="shipText"></span><div><i id="shipBar"></i></div></div>
+  <ul id="items"></ul>
+  <div class="dfoot"><div class="total"><span>Subtotal</span><strong id="subtotal"></strong></div><button class="btn" id="checkout">Lanjut bayar</button><p class="note" id="payMsg" role="status"></p></div>
+</aside>
+<dialog id="modal" aria-label="Detail produk"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
