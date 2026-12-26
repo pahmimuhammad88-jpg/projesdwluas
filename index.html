@@ -4,94 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loqod ID Streetwear</title>
-<meta name="claude:search" content="Contoh toko online fashion streetwear Loqod ID dalam bahasa Indonesia. Pengunjung bisa memfilter produk, memilih ukuran, memadukan outfit, dan mengisi keranjang. Tampilan cerah dengan warna biru kobalt dan jingga.">
+<meta name="claude:search" content="Contoh toko online fashion streetwear Loqod ID berbasis Bootstrap dalam bahasa Indonesia. Pengunjung bisa memfilter produk, memilih ukuran, memadukan outfit, dan mengisi keranjang. Tampilan cerah dengan warna biru kobalt dan jingga.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="ticker" aria-label="Info promo"><div><span>Gratis ongkir se-Indonesia di atas Rp500.000</span><span>Tukar ukuran 14 hari</span><span>Drop 01/27 segera rilis</span><span>Gratis ongkir se-Indonesia di atas Rp500.000</span><span>Tukar ukuran 14 hari</span><span>Drop 01/27 segera rilis</span></div></div>
+<div class="text-bg-dark text-center small py-1 px-2">Gratis ongkir se-Indonesia di atas Rp500.000 · Tukar ukuran 14 hari</div>
 
-<header>
-  <button class="icon menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
-  <a class="logo" href="#beranda">LOQOD<i>ID</i></a>
-  <nav id="nav">
-    <a href="#produk" data-gender="Pria">Pria</a>
-    <a href="#produk" data-gender="Wanita">Wanita</a>
-    <a href="#produk" data-gender="Semua">Koleksi</a>
-    <a href="#mix">Padu Padan</a>
-    <a href="#drop">Drop</a>
-  </nav>
-  <div class="tools">
-    <input type="search" id="search" placeholder="Cari produk" aria-label="Cari produk">
-    <button class="icon" id="wishBtn" aria-label="Tampilkan favorit" aria-pressed="false">♡<b id="wishCount">0</b></button>
-    <button class="icon cart-btn" id="cartBtn">Tas<b id="cartCount">0</b></button>
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#beranda">LOQOD <span class="badge rounded-pill logo-badge">ID</span></a>
+    <div class="d-flex gap-2 order-lg-3">
+      <button class="btn btn-sm btn-outline-dark" id="wishBtn" aria-label="Tampilkan favorit" aria-pressed="false">♡ <span class="badge text-bg-primary" id="wishCount">0</span></button>
+      <button class="btn btn-sm btn-dark" id="cartBtn" data-bs-toggle="offcanvas" data-bs-target="#drawer">Tas <span class="badge text-bg-primary" id="cartCount">0</span></button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
+    </div>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto fw-semibold">
+        <li class="nav-item"><a class="nav-link" href="#produk" data-gender="Pria">Pria</a></li>
+        <li class="nav-item"><a class="nav-link" href="#produk" data-gender="Wanita">Wanita</a></li>
+        <li class="nav-item"><a class="nav-link" href="#produk" data-gender="Semua">Koleksi</a></li>
+        <li class="nav-item"><a class="nav-link" href="#mix">Padu Padan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#drop">Drop</a></li>
+      </ul>
+      <form class="me-lg-2 my-2 my-lg-0" role="search" id="searchForm"><input class="form-control rounded-pill" type="search" id="search" placeholder="Cari produk" aria-label="Cari produk"></form>
+    </div>
   </div>
-</header>
+</nav>
 
 <main>
-<section class="hero" id="beranda">
-  <div class="slides" id="slides"></div>
-  <div class="dots" id="dots"></div>
+<section id="beranda">
+  <div id="hero" class="carousel slide">
+    <div class="carousel-indicators" id="dots"></div>
+    <div class="carousel-inner" id="slides"></div>
+  </div>
 </section>
 
-<section class="cats" id="cats" aria-label="Belanja per kategori"></section>
+<section class="container py-4" aria-label="Belanja per kategori"><div class="row g-3" id="cats"></div></section>
 
-<section class="wrap" id="produk">
-  <div class="head">
-    <h2>Paling dicari</h2>
-    <p>Produk, harga, dan stok di halaman ini adalah contoh.</p>
+<section class="container py-5" id="produk">
+  <h2 class="fw-bold">Paling dicari</h2>
+  <p class="text-secondary small">Produk, harga, dan stok di halaman ini adalah contoh.</p>
+  <div class="d-flex flex-wrap justify-content-between gap-3 my-3">
+    <div class="d-flex flex-wrap gap-2" id="chips"></div>
+    <select class="form-select form-select-sm w-auto rounded-pill" id="sort" aria-label="Urutkan"><option value="pop">Terpopuler</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select>
   </div>
-  <div class="bar">
-    <div class="chips" id="chips"></div>
-    <label>Urutkan
-      <select id="sort"><option value="pop">Terpopuler</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select>
-    </label>
-  </div>
-  <div class="grid" id="grid"></div>
+  <div class="row g-3 g-lg-4" id="grid"></div>
 </section>
 
 <section class="mix" id="mix">
-  <div class="stage"><div id="figure"></div></div>
-  <div class="panel">
-    <h2>Padu padan sendiri</h2>
-    <p>Pilih atasan, bawahan, dan sepatu. Lihat hasilnya sebelum beli.</p>
-    <div id="pickers"></div>
-    <div class="total"><span>Total outfit</span><strong id="mixTotal"></strong></div>
-    <div class="actions"><button class="btn" id="mixAdd">Masukkan semua ke tas</button><button class="btn ghost" id="mixRandom">Acak outfit</button></div>
+  <div class="row g-0">
+    <div class="col-lg-6 stage d-flex align-items-center justify-content-center p-4"><div id="figure"></div></div>
+    <div class="col-lg-6 text-white p-4 p-lg-5">
+      <h2 class="fw-bold">Padu padan sendiri</h2>
+      <p>Pilih atasan, bawahan, dan sepatu. Lihat hasilnya sebelum beli.</p>
+      <div id="pickers"></div>
+      <div class="d-flex justify-content-between my-3 fs-5"><span>Total outfit</span><strong id="mixTotal"></strong></div>
+      <div class="d-flex flex-wrap gap-2"><button class="btn btn-warning rounded-pill fw-bold" id="mixAdd">Masukkan semua ke tas</button><button class="btn btn-outline-light rounded-pill" id="mixRandom">Acak outfit</button></div>
+    </div>
   </div>
 </section>
 
-<section class="drop" id="drop">
-  <div>
-    <h2>Drop 01/27<br>“Kota Hujan”</h2>
-    <p>Jaket dan celana tahan gerimis untuk naik motor, naik KRL, dan nongkrong sesudahnya.</p>
-    <div class="count" id="count" aria-label="Hitung mundur"></div>
-    <form id="news"><input type="email" id="email" required placeholder="Email kamu" aria-label="Email"><button class="btn">Ingatkan saya</button></form>
-    <p class="note" id="newsMsg" role="status"></p>
+<section class="drop py-5" id="drop">
+  <div class="container py-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <h2 class="fw-bold">Drop 01/27<br>“Kota Hujan”</h2>
+        <p>Jaket dan celana tahan gerimis untuk naik motor, naik KRL, dan nongkrong sesudahnya.</p>
+        <div class="d-flex flex-wrap gap-2 my-3" id="count" aria-label="Hitung mundur"></div>
+        <form id="news" class="input-group"><input type="email" class="form-control" id="email" required placeholder="Email kamu" aria-label="Email"><button class="btn btn-dark">Ingatkan saya</button></form>
+        <p class="small mt-2 mb-0" id="newsMsg" role="status"></p>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block" id="dropArt"></div>
+    </div>
   </div>
-  <div class="drop-art" id="dropArt"></div>
 </section>
 </main>
 
-<footer>
-  <div class="big">LOQOD ID</div>
-  <div class="cols">
-    <div><h3>Belanja</h3><a href="#produk">Semua produk</a><a href="#mix">Padu padan</a><a href="#drop">Drop terbaru</a></div>
-    <div><h3>Bantuan</h3><details><summary>Pengiriman</summary>Contoh: dikirim 1–4 hari kerja.</details><details><summary>Tukar ukuran</summary>Contoh: maksimal 14 hari, label masih terpasang.</details></div>
-    <div><h3>Panduan ukuran</h3><p>S: dada 100 cm<br>M: dada 106 cm<br>L: dada 112 cm<br>XL: dada 118 cm</p></div>
+<footer class="text-bg-dark pt-5 pb-3">
+  <div class="container">
+    <p class="display-3 fw-bold brand">LOQOD ID</p>
+    <div class="row g-4">
+      <div class="col-md-4"><h3 class="h6">Belanja</h3><ul class="list-unstyled"><li><a class="link-light text-decoration-none" href="#produk">Semua produk</a></li><li><a class="link-light text-decoration-none" href="#mix">Padu padan</a></li><li><a class="link-light text-decoration-none" href="#drop">Drop terbaru</a></li></ul></div>
+      <div class="col-md-4"><h3 class="h6">Bantuan</h3>
+        <div class="accordion accordion-flush" id="faq" data-bs-theme="dark">
+          <div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f1">Pengiriman</button></h4><div id="f1" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Contoh: dikirim 1–4 hari kerja.</div></div></div>
+          <div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2">Tukar ukuran</button></h4><div id="f2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Contoh: maksimal 14 hari, label masih terpasang.</div></div></div>
+        </div>
+      </div>
+      <div class="col-md-4"><h3 class="h6">Panduan ukuran (lingkar dada)</h3><table class="table table-dark table-sm"><tbody><tr><th>S</th><td>100 cm</td></tr><tr><th>M</th><td>106 cm</td></tr><tr><th>L</th><td>112 cm</td></tr><tr><th>XL</th><td>118 cm</td></tr></tbody></table></div>
+    </div>
+    <p class="small text-white-50 mt-3 mb-0">© 2026 Loqod ID</p>
   </div>
-  <p class="copy">© 2026 Loqod ID</p>
 </footer>
 
-<div class="shade" id="shade"></div>
-<aside class="drawer" id="drawer" aria-label="Tas belanja" inert>
-  <div class="dhead"><h3>Tas belanja</h3><button class="icon" data-close aria-label="Tutup">✕</button></div>
-  <div class="ship"><span id="shipText"></span><div><i id="shipBar"></i></div></div>
-  <ul id="items"></ul>
-  <div class="dfoot"><div class="total"><span>Subtotal</span><strong id="subtotal"></strong></div><button class="btn" id="checkout">Lanjut bayar</button><p class="note" id="payMsg" role="status"></p></div>
-</aside>
-<dialog id="modal" aria-label="Detail produk"></dialog>
-<div class="toast" id="toast" role="status"></div>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="drawer" aria-labelledby="cartTitle">
+  <div class="offcanvas-header"><h2 class="offcanvas-title h5" id="cartTitle">Tas belanja</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button></div>
+  <div class="offcanvas-body d-flex flex-column">
+    <p class="small mb-1" id="shipText"></p>
+    <div class="progress mb-3" aria-hidden="true"><div class="progress-bar" id="shipBar"></div></div>
+    <ul class="list-group list-group-flush flex-grow-1 overflow-auto flex-nowrap" id="items"></ul>
+    <div class="d-flex justify-content-between my-3"><span>Subtotal</span><strong id="subtotal"></strong></div>
+    <button class="btn btn-primary rounded-pill" id="checkout">Lanjut bayar</button>
+    <p class="small mt-2 mb-0" id="payMsg" role="status"></p>
+  </div>
+</div>
+
+<div class="modal fade" id="modal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"></div></div></div>
+
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3"><div class="toast text-bg-dark border-0" id="toast" role="status"><div class="toast-body"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

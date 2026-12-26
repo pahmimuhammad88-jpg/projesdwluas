@@ -35,8 +35,7 @@ const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) || d } 
 const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
 let cart = load('loqod-cart', []), wish = load('loqod-wish', []);
 let state = {cat:'Semua', gender:'Semua', q:'', wishOnly:false, sort:'pop'};
-let toastT;
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2200) }
+function toast(msg){ $('#toast .toast-body').textContent=msg; bootstrap.Toast.getOrCreateInstance('#toast',{delay:2200}).show() }
 
 // ===== Hero =====
 const slides = [
@@ -44,29 +43,28 @@ const slides = [
  ['Langkah baru,<br>warna berani.','Sepatu Langkah 01 hadir dalam tiga warna.','#cfd8ff','#0e1020','#fff','sneaker','#2338e0'],
  ['Santai itu<br>ada seninya.','Hoodie tebal, potongan longgar, adem dipakai di ruang ber-AC.','#ff5a2b','#0e1020','#ff8a66','hoodie','#b9a7ff']
 ];
-$('#slides').innerHTML = slides.map(([h,p,bg,fg,halo,t,c],i)=>`<div class="slide${i?'':' on'}" style="--bg:${bg};--fg:${fg};--halo:${halo}"><div><h1>${h}</h1><p>${p}</p><a class="btn" href="#produk">Belanja sekarang →</a></div><div class="art">${art(t,c)}</div></div>`).join('');
-$('#dots').innerHTML = slides.map((_,i)=>`<button aria-label="Slide ${i+1}"${i?'':' class="on"'}></button>`).join('');
-let cur=0, timer;
-function go(i){ cur=i%slides.length; $$('.slide').forEach((s,n)=>s.classList.toggle('on',n===cur)); $$('#dots button').forEach((d,n)=>d.classList.toggle('on',n===cur)) }
-function auto(){ clearInterval(timer); if(!matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>go(cur+1),5000) }
-$$('#dots button').forEach((d,i)=>d.onclick=()=>{go(i);auto()}); auto();
+$('#slides').innerHTML = slides.map(([h,p,bg,fg,halo,t,c],i)=>`<div class="carousel-item${i?'':' active'}" style="background:${bg};color:${fg};--halo:${halo}"><div class="container py-5"><div class="row align-items-center g-4 pb-4"><div class="col-lg-6"><h1 class="display-4 fw-bold">${h}</h1><p class="lead my-4">${p}</p><a class="btn btn-lg rounded-pill px-4" style="background:${fg};color:${bg}" href="#produk">Belanja sekarang →</a></div><div class="col-lg-6 art">${art(t,c)}</div></div></div></div>`).join('');
+$('#dots').innerHTML = slides.map((_,i)=>`<button type="button" data-bs-target="#hero" data-bs-slide-to="${i}" aria-label="Slide ${i+1}"${i?'':' class="active"'}></button>`).join('');
+new bootstrap.Carousel('#hero',{ride:matchMedia('(prefers-reduced-motion: reduce)').matches?false:'carousel',interval:5000});
 
 // ===== Kategori & grid =====
 $('#cats').innerHTML = [['Jaket','jacket','#2338e0'],['Atasan','hoodie','#ff5a2b'],['Bawahan','pants','#6b7356'],['Sepatu','sneaker','#b9a7ff']]
- .map(([n,t,c])=>`<button class="cat" data-cat="${n}">${art(t,c)}${n} →</button>`).join('');
+ .map(([n,t,c])=>`<div class="col-6 col-lg-3"><button class="cat btn btn-light w-100 h-100 text-start p-3 rounded-4 fw-bold" data-cat="${n}">${art(t,c)}${n} →</button></div>`).join('');
 function render(){
-  $('#chips').innerHTML = ['Semua','Jaket','Atasan','Bawahan','Sepatu','Aksesori'].map(c=>`<button class="chip${c===state.cat?' on':''}" data-chip="${c}">${c}</button>`).join('')
-    + (state.gender!=='Semua'?`<button class="chip on" data-gender="Semua">${state.gender} ✕</button>`:'');
+  $('#chips').innerHTML = ['Semua','Jaket','Atasan','Bawahan','Sepatu','Aksesori'].map(c=>`<button class="btn btn-sm rounded-pill px-3 ${c===state.cat?'btn-dark':'btn-outline-dark'}" data-chip="${c}">${c}</button>`).join('')
+    + (state.gender!=='Semua'?`<button class="btn btn-sm rounded-pill px-3 btn-primary" data-gender="Semua">${state.gender} ✕</button>`:'');
   let list = P.filter(p=>(state.cat==='Semua'||p.cat===state.cat)&&(state.gender==='Semua'||p.gender===state.gender)&&p.name.toLowerCase().includes(state.q)&&(!state.wishOnly||wish.includes(p.id)));
   if(state.sort==='low') list.sort((a,b)=>a.price-b.price);
   if(state.sort==='high') list.sort((a,b)=>b.price-a.price);
-  $('#grid').innerHTML = list.map(p=>`<article class="card">
-    <button class="thumb" data-open="${p.id}" aria-label="Lihat ${p.name}">${art(p.type,p.colors[p.c])}</button>
-    ${p.tag?`<span class="tag">${p.tag}</span>`:''}
-    <button class="heart${wish.includes(p.id)?' on':''}" data-wish="${p.id}" aria-label="Favoritkan ${p.name}" aria-pressed="${wish.includes(p.id)}">${wish.includes(p.id)?'♥':'♡'}</button>
-    <h3>${p.name}</h3><small>${p.cat} · ${p.gender}</small><div class="price">${rp(p.price)}</div>
-    <div class="sw">${p.colors.map((c,i)=>`<button style="--c:${c}" class="${i===p.c?'on':''}" data-color="${p.id}:${i}" aria-label="Warna ${i+1}"></button>`).join('')}</div></article>`).join('')
-    || '<div class="empty">Belum ada produk yang cocok. Ubah filter atau kata pencarian.</div>';
+  $('#grid').innerHTML = list.map(p=>`<div class="col-6 col-md-4 col-xl-3"><div class="card h-100 border-0 product">
+    <div class="position-relative">
+      <button class="thumb ratio ratio-4x3 border-0 rounded-4" data-open="${p.id}" aria-label="Lihat ${p.name}">${art(p.type,p.colors[p.c])}</button>
+      ${p.tag?`<span class="badge text-bg-primary rounded-pill position-absolute top-0 start-0 m-2">${p.tag}</span>`:''}
+      <button class="btn btn-light rounded-circle position-absolute top-0 end-0 m-2 heart${wish.includes(p.id)?' on':''}" data-wish="${p.id}" aria-label="Favoritkan ${p.name}" aria-pressed="${wish.includes(p.id)}">${wish.includes(p.id)?'♥':'♡'}</button>
+    </div>
+    <div class="card-body px-0"><h3 class="card-title h6 fw-bold mb-1">${p.name}</h3><div class="small text-secondary">${p.cat} · ${p.gender}</div><div class="fw-bold">${rp(p.price)}</div>
+    <div class="sw">${p.colors.map((c,i)=>`<button style="--c:${c}" class="${i===p.c?'on':''}" data-color="${p.id}:${i}" aria-label="Warna ${i+1}"></button>`).join('')}</div></div></div></div>`).join('')
+    || '<div class="col-12"><div class="alert alert-secondary">Belum ada produk yang cocok. Ubah filter atau kata pencarian.</div></div>';
   $('#wishCount').textContent = wish.length;
 }
 
@@ -74,17 +72,19 @@ function render(){
 const sizesFor = p => p.cat==='Sepatu'?['38','39','40','41','42','43']:p.cat==='Aksesori'?['All size']:['S','M','L','XL'];
 function openProduct(id){
   const p=byId(id), m=$('#modal'), sizes=sizesFor(p); let size=sizes.length===1?sizes[0]:null;
-  const draw=()=>{ m.innerHTML=`<div class="pd"><div class="pic">${art(p.type,p.colors[p.c])}</div><div class="info">
-    <button class="icon" style="align-self:flex-end" data-x aria-label="Tutup">✕</button><h2>${p.name}</h2><div class="price">${rp(p.price)}</div>
-    <div class="sw">${p.colors.map((c,i)=>`<button style="--c:${c}" class="${i===p.c?'on':''}" data-mc="${i}" aria-label="Warna ${i+1}"></button>`).join('')}</div>
-    <strong>Pilih ukuran</strong><div class="sizes">${sizes.map(s=>`<button class="chip${s===size?' on':''}" data-size="${s}">${s}</button>`).join('')}</div>
-    <button class="btn" data-buy>Masukkan ke tas</button><p class="note" role="status"></p></div></div>` };
+  const draw=()=>{ m.querySelector('.modal-content').innerHTML=`<div class="modal-header"><h2 class="modal-title h5" id="modalTitle">${p.name}</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body"><div class="row g-3"><div class="col-md-6"><div class="bg-light rounded-4 p-4">${art(p.type,p.colors[p.c])}</div></div>
+    <div class="col-md-6"><p class="h4 fw-bold">${rp(p.price)}</p>
+    <div class="sw mb-3">${p.colors.map((c,i)=>`<button style="--c:${c}" class="${i===p.c?'on':''}" data-mc="${i}" aria-label="Warna ${i+1}"></button>`).join('')}</div>
+    <p class="fw-bold mb-2">Pilih ukuran</p><div class="d-flex flex-wrap gap-2 mb-3">${sizes.map(s=>`<button class="btn btn-sm ${s===size?'btn-dark':'btn-outline-dark'}" data-size="${s}">${s}</button>`).join('')}</div>
+    <button class="btn btn-primary w-100 rounded-pill" data-buy>Masukkan ke tas</button><p class="small text-danger mt-2 mb-0 note" role="status"></p></div></div></div>` };
   draw();
-  m.onclick=e=>{ const t=e.target.closest('button'); if(e.target===m||t?.hasAttribute('data-x')) return m.close(); if(!t) return;
+  const box=bootstrap.Modal.getOrCreateInstance(m);
+  m.onclick=e=>{ const t=e.target.closest('button'); if(!t) return;
     if(t.dataset.mc){p.c=+t.dataset.mc;draw();render()}
     if(t.dataset.size){size=t.dataset.size;draw()}
-    if(t.hasAttribute('data-buy')){ if(!size) return m.querySelector('.note').textContent='Pilih ukuran dulu, ya.'; add(p.id,size,p.c); m.close(); openCart() } };
-  m.showModal();
+    if(t.hasAttribute('data-buy')){ if(!size) return m.querySelector('.note').textContent='Pilih ukuran dulu, ya.'; add(p.id,size,p.c); m.addEventListener('hidden.bs.modal',openCart,{once:true}); box.hide() } };
+  box.show();
 }
 
 // ===== Tas belanja =====
@@ -94,11 +94,11 @@ function renderCart(){
   const sub=cart.reduce((s,i)=>s+byId(i.id).price*i.q,0), free=500000;
   $('#cartCount').textContent=cart.reduce((s,i)=>s+i.q,0); $('#subtotal').textContent=rp(sub);
   $('#shipText').textContent=sub>=free?'Kamu dapat gratis ongkir!':`Tambah ${rp(free-sub)} lagi untuk gratis ongkir`;
-  $('#shipBar').style.width=Math.min(100,sub/free*100)+'%';
-  $('#items').innerHTML=cart.map((i,n)=>{const p=byId(i.id);return `<li><div class="mini">${art(p.type,p.colors[i.c])}</div><div><strong>${p.name}</strong><br><small>Ukuran ${i.size}</small><div class="qty"><button data-q="${n}:-1" aria-label="Kurangi">−</button>${i.q}<button data-q="${n}:1" aria-label="Tambah">+</button></div></div><span class="price">${rp(p.price*i.q)}</span></li>`}).join('')||'<li style="display:block">Tasmu masih kosong. Yuk pilih produk.</li>';
+  const pct=Math.min(100,sub/free*100);
+  $('#shipBar').style.width=pct+'%';
+  $('#items').innerHTML=cart.map((i,n)=>{const p=byId(i.id);return `<li class="list-group-item px-0 d-flex gap-3"><div class="mini bg-light rounded-3">${art(p.type,p.colors[i.c])}</div><div class="flex-grow-1"><div class="fw-bold">${p.name}</div><div class="small text-secondary">Ukuran ${i.size}</div><div class="btn-group btn-group-sm mt-1"><button class="btn btn-outline-secondary" data-q="${n}:-1" aria-label="Kurangi">−</button><span class="btn btn-outline-secondary disabled">${i.q}</span><button class="btn btn-outline-secondary" data-q="${n}:1" aria-label="Tambah">+</button></div></div><div class="fw-bold small">${rp(p.price*i.q)}</div></li>`}).join('')||'<li class="list-group-item px-0">Tasmu masih kosong. Yuk pilih produk.</li>';
 }
-function openCart(){ $('#drawer').classList.add('on'); $('#drawer').inert=false; $('#shade').classList.add('on') }
-function closeCart(){ $('#drawer').classList.remove('on'); $('#drawer').inert=true; $('#shade').classList.remove('on') }
+function openCart(){ bootstrap.Offcanvas.getOrCreateInstance('#drawer').show() }
 
 // ===== Padu padan =====
 const groups=[['Atasan',P.filter(p=>p.cat==='Atasan'||p.cat==='Jaket')],['Bawahan',P.filter(p=>p.cat==='Bawahan')],['Sepatu',P.filter(p=>p.cat==='Sepatu')]];
@@ -106,7 +106,7 @@ let pick=[0,0,0], tone=[0,0,0];
 function renderMix(){
   const sel=groups.map(([,l],i)=>l[pick[i]]);
   $('#figure').innerHTML=sel.map((p,i)=>art(p.type,p.colors[tone[i]])).join('');
-  $('#pickers').innerHTML=sel.map((p,i)=>`<div class="row"><small>${groups[i][0]}</small><div class="step"><button data-mix="${i}:-1" aria-label="${groups[i][0]} sebelumnya">←</button><span>${p.name}<br><small>${rp(p.price)}</small></span><button data-mix="${i}:1" aria-label="${groups[i][0]} berikutnya">→</button></div><div class="sw">${p.colors.map((c,n)=>`<button style="--c:${c}" class="${n===tone[i]?'on':''}" data-tone="${i}:${n}" aria-label="Warna ${n+1}"></button>`).join('')}</div></div>`).join('');
+  $('#pickers').innerHTML=sel.map((p,i)=>`<div class="mb-3"><div class="small mb-1">${groups[i][0]}</div><div class="d-flex align-items-center justify-content-between bg-white bg-opacity-10 rounded-pill p-1"><button class="btn btn-light rounded-circle" data-mix="${i}:-1" aria-label="${groups[i][0]} sebelumnya">←</button><div class="text-center lh-sm"><div class="fw-semibold">${p.name}</div><small>${rp(p.price)}</small></div><button class="btn btn-light rounded-circle" data-mix="${i}:1" aria-label="${groups[i][0]} berikutnya">→</button></div><div class="sw">${p.colors.map((c,n)=>`<button style="--c:${c}" class="${n===tone[i]?'on':''}" data-tone="${i}:${n}" aria-label="Warna ${n+1}"></button>`).join('')}</div></div>`).join('');
   $('#mixTotal').textContent=rp(sel.reduce((s,p)=>s+p.price,0));
 }
 $('#mixRandom').onclick=()=>{ pick=groups.map(([,l])=>Math.random()*l.length|0); tone=[0,1,2].map(()=>Math.random()*3|0); renderMix() };
@@ -124,15 +124,11 @@ document.addEventListener('click',e=>{
   if(d.q){ const [n,v]=d.q.split(':'); cart[n].q+=+v; renderCart() }
   if(d.mix){ const [i,v]=d.mix.split(':').map(Number), len=groups[i][1].length; pick[i]=(pick[i]+v+len)%len; tone[i]=0; renderMix() }
   if(d.tone){ const [i,n]=d.tone.split(':'); tone[i]=+n; renderMix() }
-  if(t.hasAttribute('data-close')) closeCart();
-  if(t.closest('#nav')){ $('#nav').classList.remove('on'); $('#menuBtn').setAttribute('aria-expanded',false) }
+  if(t.closest('#nav .navbar-nav') && $('#nav').classList.contains('show')) bootstrap.Collapse.getOrCreateInstance('#nav').hide()
 });
-$('#cartBtn').onclick=openCart; $('#shade').onclick=closeCart;
-addEventListener('keydown',e=>e.key==='Escape'&&closeCart());
-$('#menuBtn').onclick=()=>$('#menuBtn').setAttribute('aria-expanded',$('#nav').classList.toggle('on'));
 $('#wishBtn').onclick=()=>{ state.wishOnly=!state.wishOnly; $('#wishBtn').setAttribute('aria-pressed',state.wishOnly); render(); $('#produk').scrollIntoView() };
 $('#search').oninput=e=>{ state.q=e.target.value.toLowerCase().trim(); render() };
-$('#search').onkeydown=e=>e.key==='Enter'&&$('#produk').scrollIntoView();
+$('#searchForm').onsubmit=e=>{ e.preventDefault(); $('#produk').scrollIntoView() };
 $('#sort').onchange=e=>{ state.sort=e.target.value; render() };
 $('#checkout').onclick=()=>$('#payMsg').textContent=cart.length?'Ini versi contoh. Sambungkan ke layanan pembayaran agar bisa menerima pesanan.':'Tas masih kosong.';
 $('#news').onsubmit=e=>{ e.preventDefault(); $('#newsMsg').textContent='Ini versi contoh, jadi email belum disimpan atau dikirim.'; e.target.reset() };
@@ -140,7 +136,7 @@ $('#news').onsubmit=e=>{ e.preventDefault(); $('#newsMsg').textContent='Ini vers
 // ===== Hitung mundur drop (ubah tanggalnya di sini) =====
 const target=new Date('2027-01-15T19:00:00+07:00');
 function tick(){ const s=Math.max(0,(target-Date.now())/1000|0);
-  $('#count').innerHTML=[['Hari',s/86400],['Jam',s%86400/3600],['Menit',s%3600/60],['Detik',s%60]].map(([l,v])=>`<div><b>${String(v|0).padStart(2,'0')}</b>${l}</div>`).join('') }
+  $('#count').innerHTML=[['Hari',s/86400],['Jam',s%86400/3600],['Menit',s%3600/60],['Detik',s%60]].map(([l,v])=>`<div class="text-bg-dark rounded-4 text-center p-2 box"><div class="h3 fw-bold mb-0">${String(v|0).padStart(2,'0')}</div><small>${l}</small></div>`).join('') }
 tick(); setInterval(tick,1000);
 $('#dropArt').innerHTML=art('jacket','#2338e0');
 render(); renderCart(); renderMix();
